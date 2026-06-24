@@ -1,0 +1,42 @@
+{
+  "predictions": [
+    {
+      "filepath": "imgs/L1/A.jpg",
+      "prediction": "uuid;mammalia;artiodactyla;cervidae;odocoileus;hemionus;mule deer",
+      "prediction_score": 0.95,
+      "prediction_source": "classifier",
+      "detections": [
+        {"category": "1", "label": "animal", "conf": 0.96, "bbox": [0.10, 0.20, 0.30, 0.40]}
+      ],
+      "model_version": "4.0.1a"
+    },
+    {
+      "filepath": "imgs/L1/B.jpg",
+      "prediction": "uuid;mammalia;carnivora;canidae;canis;latrans;coyote",
+      "prediction_score": 0.80,
+      "prediction_source": "classifier",
+      "detections": [
+        {"category": "1", "label": "animal", "conf": 0.90, "bbox": [0.15, 0.25, 0.20, 0.30]}
+      ],
+      "model_version": "4.0.1a"
+    },
+    {
+      "filepath": "imgs/L2/C.jpg",
+      "prediction": "uuid;;;;;;blank",
+      "prediction_score": 0.99,
+      "prediction_source": "detector",
+      "detections": [],
+      "model_version": "4.0.1a"
+    },
+    {
+      "filepath": "imgs/L2/D.jpg",
+      "prediction": "uuid;mammalia;carnivora;canidae;canis;latrans;coyote",
+      "prediction_score": 0.70,
+      "prediction_source": "classifier",
+      "detections": [
+        {"category": "1", "label": "animal", "conf": 0.88, "bbox": [0.40, 0.40, 0.20, 0.30]}
+      ],
+      "model_version": "4.0.1a"
+    }
+  ]
+}

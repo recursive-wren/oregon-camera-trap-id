@@ -1,0 +1,96 @@
+[project]
+name = "camera-trap-id"
+description = "Camera-trap species identification pipeline (detect, drop empties, classify, aggregate)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "recursive-wren" }]
+keywords = [
+  "camera-trap",
+  "wildlife",
+  "computer-vision",
+  "species-classification",
+  "conservation",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Image Recognition",
+  "Operating System :: OS Independent",
+]
+dynamic = ["version"]
+dependencies = []
+
+# Model and pipeline dependencies (torch, speciesnet, etc.) are intentionally not
+# pinned here. They are heavy and GPU-bound, so they install on the run machine,
+# not in CI. CI installs only the dev tools below and tests the pure-Python paths.
+[project.optional-dependencies]
+dev = [
+  "mypy>=1.8",
+  "pre-commit>=3.5",
+  "pytest>=8",
+  "pytest-cov>=5",
+  "ruff>=0.6",
+]
+# Installed on the run machine (needs a CUDA GPU), not in CI. Install a torch build
+# matching your GPU and CUDA first; see SETUP.md.
+run = [
+  "speciesnet==5.0.5",
+]
+# Charts (regional diagnostics). Run with: pip install -e ".[analysis]".
+analysis = [
+  "matplotlib>=3.7",
+  "numpy>=1.26,<3",
+]
+# Regional classifier: crop export and head fitting. Light, pure-Python deps.
+# Bounded so the headline (a scikit-learn LogisticRegression at default solver and C, on
+# DINOv2 features) does not silently shift under a solver or default change.
+train = [
+  "numpy>=1.26,<3",
+  "scikit-learn>=1.3,<2",
+  "pillow>=10",
+  "tqdm>=4",
+]
+
+[project.urls]
+Homepage = "https://github.com/recursive-wren/oregon-camera-trap-id"
+Repository = "https://github.com/recursive-wren/oregon-camera-trap-id"
+
+[build-system]
+requires = ["setuptools>=78.1.1"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["camera_trap_id*"]
+
+[tool.setuptools.package-data]
+camera_trap_id = ["py.typed"]
+
+[tool.setuptools.dynamic]
+version = { attr = "camera_trap_id.__version__" }
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--cov=camera_trap_id --cov-report=term-missing"
+
+[tool.mypy]
+files = ["camera_trap_id"]
+# 3.12 (the repo's max supported version) so the check still parses when the analysis/train extras
+# are installed: a current numpy ships type stubs that use 3.12-only syntax a 3.11 target cannot
+# parse. Runtime 3.11 support is enforced by the CI test matrix, not by this target.
+python_version = "3.12"
+ignore_missing_imports = true
+disallow_untyped_defs = true
+warn_redundant_casts = true
+warn_unused_ignores = true

@@ -1,0 +1,9 @@
+# Exact pins for the libraries that produce the headline regional numbers, so the
+# calibration-sensitive result reproduces rather than drifting under a solver or default
+# change inside the pyproject version ranges. Install the train extra against these:
+#
+#   pip install -e ".[train]" -c constraints.txt
+#
+# These are the versions results/regional.md was produced with.
+numpy==2.4.4
+scikit-learn==1.9.0

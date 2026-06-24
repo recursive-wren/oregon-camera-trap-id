@@ -1,0 +1,22 @@
+{
+  "info": {"description": "tiny COCO Camera Traps sample"},
+  "categories": [
+    {"id": 0, "name": "empty"},
+    {"id": 1, "name": "deer"},
+    {"id": 2, "name": "elk"}
+  ],
+  "images": [
+    {"id": "A", "file_name": "L1/A.jpg", "location": "L1", "datetime": "2019-06-01 05:00:00", "seq_id": "s1", "frame_num": 0},
+    {"id": "B", "file_name": "L1/B.jpg", "location": "L1", "datetime": "2019-06-01 05:00:02", "seq_id": "s1", "frame_num": 1},
+    {"id": "C", "file_name": "L2/C.jpg", "location": "L2", "datetime": "2019-06-02 22:10:00", "seq_id": "s2", "frame_num": 0},
+    {"id": "D", "file_name": "L2/D.jpg", "location": "L2", "datetime": "2019-06-03 18:30:00", "seq_id": "s3", "frame_num": 0},
+    {"id": "E", "file_name": "L3/E.jpg", "location": "L3", "seq_id": "s4", "frame_num": 0}
+  ],
+  "annotations": [
+    {"id": "a1", "image_id": "A", "category_id": 1, "bbox": [10, 20, 30, 40]},
+    {"id": "a2", "image_id": "B", "category_id": 1, "bbox": [12, 22, 32, 42]},
+    {"id": "a3", "image_id": "C", "category_id": 0},
+    {"id": "a4", "image_id": "D", "category_id": 1, "bbox": [5, 5, 10, 10]},
+    {"id": "a5", "image_id": "D", "category_id": 2, "bbox": [50, 50, 10, 10]}
+  ]
+}

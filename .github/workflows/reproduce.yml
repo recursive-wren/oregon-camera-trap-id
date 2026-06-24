@@ -1,0 +1,56 @@
+name: reproduce
+
+# Regenerate every CPU-reproducible results/*.md from the pinned cache and fail on any drift,
+# so a committed number cannot come from a stale or dirty working tree. This is the enforced
+# version of the provenance stamp. It needs the ~670 MB release cache, so it runs on demand, on
+# PRs that touch the result-generating code, and on pushes to main that touch it (so a direct
+# push cannot bypass the drift check), not on every push to every branch. The GPU-only
+# detector-box check (results/detector_boxes.md) is out of scope here.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "camera_trap_id/**"
+      - "scripts/**"
+      - "results/**"
+      - "cache.sha256"
+      - "constraints.txt"
+      - "pyproject.toml"
+      - "Makefile"
+      - ".github/workflows/reproduce.yml"
+  pull_request:
+    paths:
+      - "camera_trap_id/**"
+      - "scripts/**"
+      - "results/**"
+      - "cache.sha256"
+      - "constraints.txt"
+      - "pyproject.toml"
+      - "Makefile"
+      - ".github/workflows/reproduce.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install (pinned, so the calibration-sensitive headline reproduces exactly)
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[train,analysis]" -c constraints.txt
+      - name: Fetch and checksum-verify the reproducibility cache
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: make fetch-cache
+      - name: Regenerate every CPU-reproducible results file from the pinned cache
+        run: make reproduce
+      - name: Assert results are unchanged (no stale or dirty results files)
+        run: git diff --exit-code results/

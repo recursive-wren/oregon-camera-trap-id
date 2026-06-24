@@ -1,0 +1,600 @@
+# Camera locations behind the split
+
+Locations (raw camera ids): 1600 total, 1280 train, 320 test.
+Test fraction by camera: 0.20.
+Test crops per camera: min 1, median 32, max 1068.
+Train crops per camera: min 1, median 30, max 1530.
+
+## Raw camera ids per physical-site stem
+
+921 stems from 1600 raw ids. Distribution of ids per stem:
+
+| ids per stem | stems |
+| --- | --- |
+| 1 | 248 |
+| 2 | 667 |
+| 3 | 6 |
+
+The 12 stems merging the most raw ids (check these are one physical site, not the regex over-stripping a suffix):
+
+- `ESF_19005F`  <-  ESF_19005F-B, ESF_19005F-G, ESF_19005F-T
+- `HJA_GRID_02_02`  <-  HJA_GRID_02_02_2019-B, HJA_GRID_02_02_2020-B, HJA_GRID_02_02_2021-B
+- `HJA_GRID_02_02A`  <-  HJA_GRID_02_02A_2019-B, HJA_GRID_02_02A_2020-B, HJA_GRID_02_02A_2021-B
+- `HJA_GRID_02_02B`  <-  HJA_GRID_02_02B_2019-B, HJA_GRID_02_02B_2020-B, HJA_GRID_02_02B_2021-B
+- `HJA_GRID_08_08`  <-  HJA_GRID_08_08_2019-B, HJA_GRID_08_08_2020-B, HJA_GRID_08_08_2021-B
+- `HJA_GRID_08_08B`  <-  HJA_GRID_08_08B_2019-B, HJA_GRID_08_08B_2020-B, HJA_GRID_08_08B_2021-B
+- `COA_10022-1`  <-  COA_10022-1-G, COA_10022-1-T
+- `COA_10022-2`  <-  COA_10022-2-G, COA_10022-2-T
+- `COA_10022-3`  <-  COA_10022-3-G, COA_10022-3-T
+- `COA_10022-4`  <-  COA_10022-4-G, COA_10022-4-T
+- `COA_10024-1`  <-  COA_10024-1-G, COA_10024-1-T
+- `COA_10024-2`  <-  COA_10024-2-G, COA_10024-2-T
+
+## By-camera split: stems that span train and test (the rejected split)
+
+Under the manifest's by-camera split, 221 stems have cameras on both sides. This is the same-site leak the by-site split removes; the headline holds out whole stems, so by construction none span it. Shown to motivate the by-site split, not as the headline.
+- `COA_10022-3`: train=['COA_10022-3-G'] test=['COA_10022-3-T']
+- `COA_10077-1`: train=['COA_10077-1-G'] test=['COA_10077-1-T']
+- `COA_10077-3`: train=['COA_10077-3-T'] test=['COA_10077-3-G']
+- `COA_10121-1`: train=['COA_10121-1-G'] test=['COA_10121-1-T']
+- `COA_10121-3`: train=['COA_10121-3-T'] test=['COA_10121-3-G']
+- `COA_10121-4`: train=['COA_10121-4-T'] test=['COA_10121-4-G']
+- `COA_10171-3`: train=['COA_10171-3-T'] test=['COA_10171-3-G']
+- `COA_10172-2`: train=['COA_10172-2-T'] test=['COA_10172-2-G']
+- `COA_10216-3`: train=['COA_10216-3-T'] test=['COA_10216-3-G']
+- `COA_10226-1`: train=['COA_10226-1-G'] test=['COA_10226-1-T']
+- `COA_10272-2`: train=['COA_10272-2-G'] test=['COA_10272-2-T']
+- `COA_10273-1`: train=['COA_10273-1-T'] test=['COA_10273-1-G']
+- `COA_10313-4`: train=['COA_10313-4-G'] test=['COA_10313-4-T']
+- `COA_10316-3`: train=['COA_10316-3-T'] test=['COA_10316-3-G']
+- `COA_10366-2`: train=['COA_10366-2-T'] test=['COA_10366-2-G']
+- `COA_10371-1`: train=['COA_10371-1-G'] test=['COA_10371-1-T']
+- `COA_10371-2`: train=['COA_10371-2-G'] test=['COA_10371-2-T']
+- `COA_10406-3`: train=['COA_10406-3-G'] test=['COA_10406-3-T']
+- `COA_10459-1`: train=['COA_10459-1-G'] test=['COA_10459-1-T']
+- `COA_10459-2`: train=['COA_10459-2-T'] test=['COA_10459-2-G']
+- `COA_10459-3`: train=['COA_10459-3-T'] test=['COA_10459-3-G']
+- `COA_10460-3`: train=['COA_10460-3-T'] test=['COA_10460-3-G']
+- `COA_10504-2`: train=['COA_10504-2-T'] test=['COA_10504-2-G']
+- `COA_10504-4`: train=['COA_10504-4-G'] test=['COA_10504-4-T']
+- `COA_10513-1`: train=['COA_10513-1-G'] test=['COA_10513-1-T']
+- `COA_10548-2`: train=['COA_10548-2-T'] test=['COA_10548-2-G']
+- `COA_10548-3`: train=['COA_10548-3-G'] test=['COA_10548-3-T']
+- `COA_10552-2`: train=['COA_10552-2-T'] test=['COA_10552-2-G']
+- `COA_10552-3`: train=['COA_10552-3-G'] test=['COA_10552-3-T']
+- `COA_10555-1`: train=['COA_10555-1-T'] test=['COA_10555-1-G']
+- `COA_10556-3`: train=['COA_10556-3-G'] test=['COA_10556-3-T']
+- `COA_10556-4`: train=['COA_10556-4-G'] test=['COA_10556-4-T']
+- `COA_10605-3`: train=['COA_10605-3-T'] test=['COA_10605-3-G']
+- `COA_10606-4`: train=['COA_10606-4-T'] test=['COA_10606-4-G']
+- `COA_10643-4`: train=['COA_10643-4-T'] test=['COA_10643-4-G']
+- `COA_10647-1`: train=['COA_10647-1-G'] test=['COA_10647-1-T']
+- `COA_10647-3`: train=['COA_10647-3-T'] test=['COA_10647-3-G']
+- `COA_10738-2`: train=['COA_10738-2-G'] test=['COA_10738-2-T']
+- `COA_10739-4`: train=['COA_10739-4-T'] test=['COA_10739-4-G']
+- `COA_10742-3`: train=['COA_10742-3-G'] test=['COA_10742-3-T']
+- `COA_10746-3`: train=['COA_10746-3-T'] test=['COA_10746-3-G']
+- `COA_10831-2`: train=['COA_10831-2-G'] test=['COA_10831-2-T']
+- `COA_10831-3`: train=['COA_10831-3-G'] test=['COA_10831-3-T']
+- `COA_10886-2`: train=['COA_10886-2-G'] test=['COA_10886-2-T']
+- `COA_10886-4`: train=['COA_10886-4-T'] test=['COA_10886-4-G']
+- `COA_10976-2`: train=['COA_10976-2-G'] test=['COA_10976-2-T']
+- `COA_10982-2`: train=['COA_10982-2-T'] test=['COA_10982-2-G']
+- `COA_10982-4`: train=['COA_10982-4-T'] test=['COA_10982-4-G']
+- `COA_11077-3`: train=['COA_11077-3-G'] test=['COA_11077-3-T']
+- `COA_11124-2`: train=['COA_11124-2-G'] test=['COA_11124-2-T']
+- `COA_11124-5`: train=['COA_11124-5-G'] test=['COA_11124-5-T']
+- `COA_11175-2`: train=['COA_11175-2-T'] test=['COA_11175-2-G']
+- `COA_11176-3`: train=['COA_11176-3-G'] test=['COA_11176-3-T']
+- `COA_11177-2`: train=['COA_11177-2-G'] test=['COA_11177-2-T']
+- `COA_11177-3`: train=['COA_11177-3-T'] test=['COA_11177-3-G']
+- `COA_11218-2`: train=['COA_11218-2-G'] test=['COA_11218-2-T']
+- `COA_11315-4`: train=['COA_11315-4-T'] test=['COA_11315-4-G']
+- `COA_11320-4`: train=['COA_11320-4-G'] test=['COA_11320-4-T']
+- `COA_11322-4`: train=['COA_11322-4-G'] test=['COA_11322-4-T']
+- `COA_11323-2`: train=['COA_11323-2-G'] test=['COA_11323-2-T']
+- `COA_11323-5`: train=['COA_11323-5-G'] test=['COA_11323-5-T']
+- `COA_11367-1`: train=['COA_11367-1-G'] test=['COA_11367-1-T']
+- `COA_11419-4`: train=['COA_11419-4-G'] test=['COA_11419-4-T']
+- `COA_11462-1`: train=['COA_11462-1-T'] test=['COA_11462-1-G']
+- `COA_11462-2`: train=['COA_11462-2-T'] test=['COA_11462-2-G']
+- `COA_11467-1`: train=['COA_11467-1-G'] test=['COA_11467-1-T']
+- `COA_11513-1`: train=['COA_11513-1-T'] test=['COA_11513-1-G']
+- `COA_11514-2`: train=['COA_11514-2-T'] test=['COA_11514-2-G']
+- `COA_11514-4`: train=['COA_11514-4-G'] test=['COA_11514-4-T']
+- `COA_11515-2`: train=['COA_11515-2-G'] test=['COA_11515-2-T']
+- `COA_19971-3`: train=['COA_19971-3-G'] test=['COA_19971-3-T']
+- `COA_19975-3`: train=['COA_19975-3-G'] test=['COA_19975-3-T']
+- `COA_20266-1`: train=['COA_20266-1-G'] test=['COA_20266-1-T']
+- `COA_20266-4`: train=['COA_20266-4-T'] test=['COA_20266-4-G']
+- `COA_20469-4`: train=['COA_20469-4-T'] test=['COA_20469-4-G']
+- `COA_20572-1`: train=['COA_20572-1-G'] test=['COA_20572-1-T']
+- `COA_20574-2`: train=['COA_20574-2-T'] test=['COA_20574-2-G']
+- `COA_20574-3`: train=['COA_20574-3-T'] test=['COA_20574-3-G']
+- `COA_20671-2`: train=['COA_20671-2-T'] test=['COA_20671-2-G']
+- `COA_20671-5`: train=['COA_20671-5-T'] test=['COA_20671-5-G']
+- `COA_20779-2`: train=['COA_20779-2-T'] test=['COA_20779-2-G']
+- `COA_20779-3`: train=['COA_20779-3-T'] test=['COA_20779-3-G']
+- `COA_20779-4`: train=['COA_20779-4-G'] test=['COA_20779-4-T']
+- `COA_20779-5`: train=['COA_20779-5-T'] test=['COA_20779-5-G']
+- `COA_20891-2`: train=['COA_20891-2-G'] test=['COA_20891-2-T']
+- `COA_20891-5`: train=['COA_20891-5-T'] test=['COA_20891-5-G']
+- `COA_21106-2`: train=['COA_21106-2-G'] test=['COA_21106-2-T']
+- `COA_21106-3`: train=['COA_21106-3-G'] test=['COA_21106-3-T']
+- `COA_21106-4`: train=['COA_21106-4-T'] test=['COA_21106-4-G']
+- `COA_21189-4`: train=['COA_21189-4-G'] test=['COA_21189-4-T']
+- `COA_21294-1`: train=['COA_21294-1-G'] test=['COA_21294-1-T']
+- `COA_21294-2`: train=['COA_21294-2-G'] test=['COA_21294-2-T']
+- `COA_21294-3`: train=['COA_21294-3-G'] test=['COA_21294-3-T']
+- `COA_21297-2`: train=['COA_21297-2-T'] test=['COA_21297-2-G']
+- `COA_21299-1`: train=['COA_21299-1-T'] test=['COA_21299-1-G']
+- `COA_21299-2`: train=['COA_21299-2-T'] test=['COA_21299-2-G']
+- `COA_21299-4`: train=['COA_21299-4-G'] test=['COA_21299-4-T']
+- `COA_21398-3`: train=['COA_21398-3-T'] test=['COA_21398-3-G']
+- `COA_21398-4`: train=['COA_21398-4-G'] test=['COA_21398-4-T']
+- `COA_21414-4`: train=['COA_21414-4-G'] test=['COA_21414-4-T']
+- `COA_21504-2`: train=['COA_21504-2-T'] test=['COA_21504-2-G']
+- `COA_21604-1`: train=['COA_21604-1-T'] test=['COA_21604-1-G']
+- `COA_21604-3`: train=['COA_21604-3-T'] test=['COA_21604-3-G']
+- `COA_21604-4`: train=['COA_21604-4-T'] test=['COA_21604-4-G']
+- `COA_21696-2`: train=['COA_21696-2-G'] test=['COA_21696-2-T']
+- `COA_21696-3`: train=['COA_21696-3-G'] test=['COA_21696-3-T']
+- `COA_21800-1`: train=['COA_21800-1-G'] test=['COA_21800-1-T']
+- `COA_21800-2`: train=['COA_21800-2-G'] test=['COA_21800-2-T']
+- `COA_21805-1`: train=['COA_21805-1-T'] test=['COA_21805-1-G']
+- `COA_21805-4`: train=['COA_21805-4-G'] test=['COA_21805-4-T']
+- `COA_21811-1`: train=['COA_21811-1-T'] test=['COA_21811-1-G']
+- `COA_21811-4`: train=['COA_21811-4-G'] test=['COA_21811-4-T']
+- `COA_21911-2`: train=['COA_21911-2-T'] test=['COA_21911-2-G']
+- `COA_21911-3`: train=['COA_21911-3-G'] test=['COA_21911-3-T']
+- `COA_21994-4`: train=['COA_21994-4-T'] test=['COA_21994-4-G']
+- `COA_21997-4`: train=['COA_21997-4-G'] test=['COA_21997-4-T']
+- `COA_21997-5`: train=['COA_21997-5-G'] test=['COA_21997-5-T']
+- `COA_22088-2`: train=['COA_22088-2-T'] test=['COA_22088-2-G']
+- `COA_22088-3`: train=['COA_22088-3-T'] test=['COA_22088-3-G']
+- `COA_22103-3`: train=['COA_22103-3-G'] test=['COA_22103-3-T']
+- `COA_22105-2`: train=['COA_22105-2-G'] test=['COA_22105-2-T']
+- `COA_22105-4`: train=['COA_22105-4-T'] test=['COA_22105-4-G']
+- `COA_22192-2`: train=['COA_22192-2-T'] test=['COA_22192-2-G']
+- `COA_22195-2`: train=['COA_22195-2-T'] test=['COA_22195-2-G']
+- `COA_22195-5`: train=['COA_22195-5-G'] test=['COA_22195-5-T']
+- `COA_22276-1`: train=['COA_22276-1-T'] test=['COA_22276-1-G']
+- `COA_22276-2`: train=['COA_22276-2-G'] test=['COA_22276-2-T']
+- `COA_22276-4`: train=['COA_22276-4-G'] test=['COA_22276-4-T']
+- `COA_22287-1`: train=['COA_22287-1-T'] test=['COA_22287-1-G']
+- `COA_22287-4`: train=['COA_22287-4-G'] test=['COA_22287-4-T']
+- `COA_22289-1`: train=['COA_22289-1-G'] test=['COA_22289-1-T']
+- `COA_22297-2`: train=['COA_22297-2-T'] test=['COA_22297-2-G']
+- `COA_22297-4`: train=['COA_22297-4-G'] test=['COA_22297-4-T']
+- `COA_22371-1`: train=['COA_22371-1-T'] test=['COA_22371-1-G']
+- `COA_22387-2`: train=['COA_22387-2-G'] test=['COA_22387-2-T']
+- `COA_22387-4`: train=['COA_22387-4-T'] test=['COA_22387-4-G']
+- `COA_22394-1`: train=['COA_22394-1-T'] test=['COA_22394-1-G']
+- `COA_22394-4`: train=['COA_22394-4-G'] test=['COA_22394-4-T']
+- `COA_22486-2`: train=['COA_22486-2-G'] test=['COA_22486-2-T']
+- `COA_22486-3`: train=['COA_22486-3-T'] test=['COA_22486-3-G']
+- `COA_22571-1`: train=['COA_22571-1-G'] test=['COA_22571-1-T']
+- `COA_22571-4`: train=['COA_22571-4-T'] test=['COA_22571-4-G']
+- `COA_22579-2`: train=['COA_22579-2-G'] test=['COA_22579-2-T']
+- `COA_22655-4`: train=['COA_22655-4-G'] test=['COA_22655-4-T']
+- `COA_22848-4`: train=['COA_22848-4-G'] test=['COA_22848-4-T']
+- `COA_23039-4`: train=['COA_23039-4-G'] test=['COA_23039-4-T']
+- `COA_23053-1`: train=['COA_23053-1-T'] test=['COA_23053-1-G']
+- `COA_23137-1`: train=['COA_23137-1-G'] test=['COA_23137-1-T']
+- `COA_23336-1`: train=['COA_23336-1-T'] test=['COA_23336-1-G']
+- `COA_23336-4`: train=['COA_23336-4-T'] test=['COA_23336-4-G']
+- `COA_23343-1`: train=['COA_23343-1-T'] test=['COA_23343-1-G']
+- `COA_23343-5`: train=['COA_23343-5-G'] test=['COA_23343-5-T']
+- `COA_7619-1`: train=['COA_7619-1-G'] test=['COA_7619-1-T']
+- `COA_7762-2`: train=['COA_7762-2-G'] test=['COA_7762-2-T']
+- `COA_8002-1`: train=['COA_8002-1-T'] test=['COA_8002-1-G']
+- `COA_8002-2`: train=['COA_8002-2-T'] test=['COA_8002-2-G']
+- `COA_8002-4`: train=['COA_8002-4-G'] test=['COA_8002-4-T']
+- `COA_8147-1`: train=['COA_8147-1-T'] test=['COA_8147-1-G']
+- `COA_8147-3`: train=['COA_8147-3-G'] test=['COA_8147-3-T']
+- `COA_8149-2`: train=['COA_8149-2-T'] test=['COA_8149-2-G']
+- `COA_8149-3`: train=['COA_8149-3-G'] test=['COA_8149-3-T']
+- `COA_8393-1`: train=['COA_8393-1-T'] test=['COA_8393-1-G']
+- `COA_8397-3`: train=['COA_8397-3-T'] test=['COA_8397-3-G']
+- `COA_8446-4`: train=['COA_8446-4-T'] test=['COA_8446-4-G']
+- `COA_8494-2`: train=['COA_8494-2-T'] test=['COA_8494-2-G']
+- `COA_8547-1`: train=['COA_8547-1-G'] test=['COA_8547-1-T']
+- `COA_8547-4`: train=['COA_8547-4-G'] test=['COA_8547-4-T']
+- `COA_8595-1`: train=['COA_8595-1-G'] test=['COA_8595-1-T']
+- `COA_8644-2`: train=['COA_8644-2-T'] test=['COA_8644-2-G']
+- `COA_8700-2`: train=['COA_8700-2-T'] test=['COA_8700-2-G']
+- `COA_8700-3`: train=['COA_8700-3-G'] test=['COA_8700-3-T']
+- `COA_8748-4`: train=['COA_8748-4-G'] test=['COA_8748-4-T']
+- `COA_8749-2`: train=['COA_8749-2-T'] test=['COA_8749-2-G']
+- `COA_8749-3`: train=['COA_8749-3-T'] test=['COA_8749-3-G']
+- `COA_8750-2`: train=['COA_8750-2-T'] test=['COA_8750-2-G']
+- `COA_8799-2`: train=['COA_8799-2-G'] test=['COA_8799-2-T']
+- `COA_8799-3`: train=['COA_8799-3-T'] test=['COA_8799-3-G']
+- `COA_8905-5`: train=['COA_8905-5-T'] test=['COA_8905-5-G']
+- `COA_8907-1`: train=['COA_8907-1-T'] test=['COA_8907-1-G']
+- `COA_8908-1`: train=['COA_8908-1-T'] test=['COA_8908-1-G']
+- `COA_8908-2`: train=['COA_8908-2-G'] test=['COA_8908-2-T']
+- `COA_8908-4`: train=['COA_8908-4-G'] test=['COA_8908-4-T']
+- `COA_8954-1`: train=['COA_8954-1-T'] test=['COA_8954-1-G']
+- `COA_8954-4`: train=['COA_8954-4-T'] test=['COA_8954-4-G']
+- `COA_9013-4`: train=['COA_9013-4-G'] test=['COA_9013-4-T']
+- `COA_9013-5`: train=['COA_9013-5-T'] test=['COA_9013-5-G']
+- `COA_9216-1`: train=['COA_9216-1-G'] test=['COA_9216-1-T']
+- `COA_9216-2`: train=['COA_9216-2-T'] test=['COA_9216-2-G']
+- `COA_9216-4`: train=['COA_9216-4-G'] test=['COA_9216-4-T']
+- `COA_9276-2`: train=['COA_9276-2-T'] test=['COA_9276-2-G']
+- `COA_9276-4`: train=['COA_9276-4-T'] test=['COA_9276-4-G']
+- `COA_9318-1`: train=['COA_9318-1-G'] test=['COA_9318-1-T']
+- `COA_9318-2`: train=['COA_9318-2-G'] test=['COA_9318-2-T']
+- `COA_9426-1`: train=['COA_9426-1-T'] test=['COA_9426-1-G']
+- `COA_9429-1`: train=['COA_9429-1-G'] test=['COA_9429-1-T']
+- `COA_9475-2`: train=['COA_9475-2-G'] test=['COA_9475-2-T']
+- `COA_9476-3`: train=['COA_9476-3-G'] test=['COA_9476-3-T']
+- `COA_9576-2`: train=['COA_9576-2-G'] test=['COA_9576-2-T']
+- `COA_9576-3`: train=['COA_9576-3-T'] test=['COA_9576-3-G']
+- `COA_9577-1`: train=['COA_9577-1-T'] test=['COA_9577-1-G']
+- `COA_9580-3`: train=['COA_9580-3-G'] test=['COA_9580-3-T']
+- `COA_9585-1`: train=['COA_9585-1-T'] test=['COA_9585-1-G']
+- `COA_9630-1`: train=['COA_9630-1-T'] test=['COA_9630-1-G']
+- `COA_9677-3`: train=['COA_9677-3-T'] test=['COA_9677-3-G']
+- `COA_9733-2`: train=['COA_9733-2-G'] test=['COA_9733-2-T']
+- `COA_9789-1`: train=['COA_9789-1-T'] test=['COA_9789-1-G']
+- `COA_9789-2`: train=['COA_9789-2-T'] test=['COA_9789-2-G']
+- `COA_9826-3`: train=['COA_9826-3-G'] test=['COA_9826-3-T']
+- `COA_9827-2`: train=['COA_9827-2-G'] test=['COA_9827-2-T']
+- `COA_9831-3`: train=['COA_9831-3-T'] test=['COA_9831-3-G']
+- `COA_9835-1`: train=['COA_9835-1-G'] test=['COA_9835-1-T']
+- `COA_9835-4`: train=['COA_9835-4-T'] test=['COA_9835-4-G']
+- `COA_9886-4`: train=['COA_9886-4-T'] test=['COA_9886-4-G']
+- `COA_9927-4`: train=['COA_9927-4-T'] test=['COA_9927-4-G']
+- `COA_9931-1`: train=['COA_9931-1-G'] test=['COA_9931-1-T']
+- `COA_9982-2`: train=['COA_9982-2-T'] test=['COA_9982-2-G']
+- `COA_9982-3`: train=['COA_9982-3-G'] test=['COA_9982-3-T']
+- `ESF_18612B`: train=['ESF_18612B-T'] test=['ESF_18612B-B']
+- `ESF_19006D`: train=['ESF_19006D-T'] test=['ESF_19006D-B']
+- `HJA_GRID_02_02A`: train=['HJA_GRID_02_02A_2019-B'] test=['HJA_GRID_02_02A_2020-B', 'HJA_GRID_02_02A_2021-B']
+- `HJA_GRID_08_08B`: train=['HJA_GRID_08_08B_2019-B', 'HJA_GRID_08_08B_2020-B'] test=['HJA_GRID_08_08B_2021-B']
+
+## Under-merge check: sibling stems across the by-site split
+
+By-site split (seed 0, 0.2 test): 737 train stems, 184 test stems. 38 sibling-stem pairs (stems differing only by a trailing letter, candidates for one physical site the regex left distinct); 17 of them straddle train and test. A zero means no under-merge can leak across this split; a non-empty list is the set to check against station identity.
+- `DUNES_DUNE13A` (train) / `DUNES_DUNE13B` (test)
+- `DUNES_DUNE14A` (test) / `DUNES_DUNE14B` (train)
+- `ESF_18807A` (test) / `ESF_18807D` (train)
+- `ESF_18807A` (test) / `ESF_18807E` (train)
+- `ESF_18807D` (train) / `ESF_18807F` (test)
+- `ESF_18807E` (train) / `ESF_18807F` (test)
+- `ESF_18809A` (train) / `ESF_18809D` (test)
+- `ESF_18908D` (test) / `ESF_18908G` (train)
+- `ESF_19004E` (train) / `ESF_19004G` (test)
+- `ESF_19007B` (train) / `ESF_19007D` (test)
+- `ESF_19007C` (train) / `ESF_19007D` (test)
+- `ESF_19301F` (test) / `ESF_19301G` (train)
+- `HJA_GRID_02_02` (train) / `HJA_GRID_02_02C` (test)
+- `HJA_GRID_02_02A` (train) / `HJA_GRID_02_02C` (test)
+- `HJA_GRID_02_02B` (train) / `HJA_GRID_02_02C` (test)
+- `HJA_GRID_05_05A` (train) / `HJA_GRID_05_05B` (test)
+- `HJA_GRID_05_05B` (test) / `HJA_GRID_05_05C` (train)
+
+## Test cameras (crops each)
+
+-   1068  COA_10831-3-T
+-    519  COA_8749-2-G
+-    386  COA_10746-2-T
+-    386  COA_11322-4-T
+-    368  COA_7762-3-T
+-    313  COA_10647-1-T
+-    295  COA_10121-1-T
+-    280  COA_10272-2-T
+-    278  COA_9827-2-T
+-    219  COA_20671-2-G
+-    211  COA_22848-4-T
+-    207  COA_21398-4-T
+-    188  COA_21106-3-T
+-    187  COA_22394-3-T
+-    181  COA_20572-1-T
+-    180  COA_11323-2-T
+-    170  COA_11514-4-T
+-    167  COA_8393-4-T
+-    164  COA_20779-5-G
+-    156  COA_10024-4-T
+-    155  COA_11419-4-T
+-    151  COA_8494-2-G
+-    148  COA_22394-4-T
+-    143  COA_8147-3-T
+-    142  COA_9318-2-T
+-    138  COA_8149-3-T
+-    136  COA_21997-5-T
+-    136  COA_11219-5-T
+-    135  COA_9318-1-T
+-    135  ORSNAP_ORSNAP01-T
+-    133  ORSNAP_ORSNAP05-T
+-    131  COA_9835-1-T
+-    126  COA_9826-3-T
+-    123  COA_8002-2-G
+-    120  COA_10742-4-T
+-    118  COA_9216-4-T
+-    116  COA_20779-2-G
+-    115  COA_8002-4-T
+-    114  COA_8749-3-G
+-    111  COA_7619-1-T
+-    109  HJA_GRID_02_02A_2020-B
+-    106  COA_21911-3-T
+-    105  COA_10742-2-T
+-    104  COA_9931-1-T
+-    101  DUNES_DUNE5B-B
+-     96  COA_10371-3-G
+-     95  COA_10647-4-T
+-     94  COA_10982-2-G
+-     94  COA_10552-2-G
+-     94  COA_20779-4-T
+-     94  COA_22088-3-G
+-     93  COA_10077-1-T
+-     92  COA_8748-4-T
+-     90  COA_10371-1-T
+-     89  COA_22297-2-G
+-     88  COA_21294-3-T
+-     88  COA_21414-1-G
+-     85  COA_8147-1-G
+-     85  COA_10022-3-T
+-     85  COA_20779-3-G
+-     84  COA_22105-2-T
+-     83  COA_8547-4-T
+-     81  COA_20570-3-T
+-     81  COA_11367-1-T
+-     80  COA_10371-3-T
+-     79  COA_21404-2-T
+-     79  COA_11124-5-T
+-     79  HJA_700226-B
+-     78  COA_8908-1-G
+-     78  COA_10313-2-G
+-     77  COA_10606-2-T
+-     77  COA_22387-4-G
+-     77  HJA_GRID_02_02A_2021-B
+-     74  COA_10459-1-T
+-     74  COA_23053-1-G
+-     73  COA_21696-2-T
+-     73  COA_20574-2-G
+-     72  COA_20891-4-T
+-     72  COA_8799-2-T
+-     72  COA_20266-4-G
+-     72  COA_22195-5-T
+-     71  COA_21294-1-T
+-     71  COA_8149-2-G
+-     71  HJA_129276-B
+-     69  COA_10080-1-G
+-     68  COA_10552-3-T
+-     68  COA_10171-4-G
+-     68  COA_21106-4-G
+-     67  COA_9216-2-G
+-     67  COA_22297-4-T
+-     66  COA_11074-3-T
+-     65  COA_11462-4-T
+-     65  COA_11218-2-T
+-     65  DUNES_DUNE14A-B
+-     65  HJA_128101-B
+-     65  ESF_18612B-B
+-     64  COA_10605-3-G
+-     64  COA_20891-2-T
+-     63  COA_10548-3-T
+-     63  COA_23343-1-G
+-     63  COA_9476-2-G
+-     62  COA_22276-1-G
+-     62  COA_20987-2-G
+-     61  COA_11077-3-T
+-     61  COA_10371-2-T
+-     60  COA_9733-2-T
+-     60  COA_22486-2-T
+-     59  COA_9276-4-G
+-     58  COA_10504-2-G
+-     57  COA_21800-2-T
+-     56  COA_11514-2-G
+-     54  COA_10886-4-G
+-     53  COA_8750-2-G
+-     53  COA_22276-3-G
+-     52  COA_7762-3-G
+-     52  COA_20469-4-G
+-     52  COA_11124-2-T
+-     52  COA_10556-4-T
+-     52  COA_21604-1-G
+-     51  COA_10316-3-G
+-     50  COA_20577-3-T
+-     48  COA_10171-3-G
+-     48  COA_8799-3-G
+-     48  COA_21414-4-T
+-     48  COA_22195-3-G
+-     47  COA_11467-1-T
+-     47  COA_8907-1-G
+-     46  COA_22387-2-T
+-     45  COA_10647-3-G
+-     45  COA_21297-2-G
+-     43  COA_20891-5-G
+-     43  COA_9475-2-T
+-     42  COA_20570-1-G
+-     41  ESF_18907D-G
+-     40  COA_9931-2-G
+-     40  COA_8908-4-T
+-     40  COA_10555-4-T
+-     39  COA_9476-2-T
+-     39  COA_10746-2-G
+-     39  COA_22289-1-T
+-     39  COA_9835-4-G
+-     38  COA_10121-4-G
+-     38  COA_23039-4-T
+-     38  COA_20266-1-T
+-     38  COA_11175-2-G
+-     37  COA_9422-2-T
+-     37  COA_8908-2-T
+-     37  COA_9677-3-G
+-     37  COA_9426-1-G
+-     36  COA_10548-2-G
+-     36  COA_11513-2-G
+-     35  COA_21994-4-G
+-     33  COA_9630-1-G
+-     33  COA_21398-3-G
+-     33  COA_9886-4-G
+-     33  COA_22195-2-G
+-     32  COA_8446-4-G
+-     32  COA_11177-3-G
+-     32  COA_22276-2-T
+-     32  COA_9979-2-G
+-     31  COA_10459-2-G
+-     31  COA_20987-2-T
+-     30  COA_23343-5-T
+-     30  COA_10216-3-G
+-     30  COA_11074-3-G
+-     30  HJA_HOBO-335-B
+-     29  COA_10313-2-T
+-     29  COA_9576-2-T
+-     29  COA_10555-1-G
+-     28  COA_8595-1-T
+-     28  COA_21299-4-T
+-     28  COA_11219-5-G
+-     28  COA_11515-2-T
+-     27  COA_20671-5-G
+-     27  COA_19975-3-T
+-     27  COA_11462-1-G
+-     27  COA_11322-3-T
+-     27  COA_22571-1-T
+-     27  COA_9585-1-G
+-     26  COA_9931-2-T
+-     26  COA_10174-1-T
+-     26  COA_20574-3-G
+-     26  COA_10831-2-T
+-     26  COA_11176-3-T
+-     25  COA_7762-2-T
+-     25  COA_10077-3-G
+-     25  COA_22486-3-G
+-     25  HJA_280500-B
+-     24  COA_23340-5-T
+-     24  COA_8547-1-T
+-     24  COA_21414-1-T
+-     24  COA_10226-1-T
+-     24  COA_10366-2-G
+-     23  COA_10746-3-G
+-     22  COA_22770-1-T
+-     22  COA_10121-3-G
+-     22  COA_10736-2-G
+-     22  COA_8002-1-G
+-     21  COA_22394-3-G
+-     21  COA_9789-2-G
+-     21  COA_11176-1-T
+-     21  COA_11462-2-G
+-     21  COA_9013-5-G
+-     21  COA_10982-4-G
+-     21  COA_10606-4-G
+-     20  COA_10742-3-T
+-     20  COA_10172-2-G
+-     20  COA_21997-4-T
+-     20  HJA_Hobo-235-B
+-     20  COA_21294-2-T
+-     20  COA_10738-2-T
+-     19  COA_10556-3-T
+-     19  COA_10406-3-T
+-     19  COA_22655-4-T
+-     19  COA_8700-3-T
+-     19  COA_8644-2-G
+-     19  COA_11315-4-G
+-     19  COA_8393-1-G
+-     19  COA_10886-2-T
+-     19  COA_21604-3-G
+-     18  COA_21404-2-G
+-     18  COA_10513-1-T
+-     18  COA_22848-1-T
+-     18  COA_22088-2-G
+-     18  COA_9580-3-T
+-     18  DUNES_DUNE10A-B
+-     17  COA_22371-1-G
+-     17  COA_21299-1-G
+-     17  COA_20577-4-G
+-     17  COA_23137-1-T
+-     16  COA_10976-2-T
+-     16  COA_21189-4-T
+-     16  COA_9577-1-G
+-     16  ESF_19006D-B
+-     16  COA_9013-4-T
+-     15  COA_11320-4-T
+-     15  COA_21106-2-T
+-     15  COA_22948-2-T
+-     15  COA_10171-4-T
+-     15  COA_21294-4-G
+-     15  ESF_18807D-T
+-     15  HJA_GRID_05_05C-B
+-     14  COA_9429-1-T
+-     14  COA_9831-3-G
+-     14  COA_11323-5-T
+-     14  COA_9476-3-T
+-     13  COA_23336-4-G
+-     12  COA_22287-1-G
+-     12  COA_21504-2-G
+-     12  COA_9927-4-G
+-     12  COA_10273-1-G
+-     12  HJA_Hobo-060-B
+-     11  COA_10459-3-G
+-     11  COA_11513-1-G
+-     11  COA_8905-5-G
+-     10  COA_21800-1-T
+-     10  COA_9576-3-G
+-     10  COA_21896-3-G
+-      9  COA_10504-4-T
+-      9  COA_21696-3-T
+-      9  HJA_HOBO-016-B
+-      9  ESF_19106G-T
+-      9  ESF_19301F-B
+-      8  COA_9216-1-T
+-      8  COA_9982-3-T
+-      8  COA_22276-4-T
+-      8  HJA_HOBO-063-B
+-      7  COA_10742-2-G
+-      7  COA_20577-4-T
+-      7  COA_21299-2-G
+-      7  HJA_361840-B
+-      6  COA_22192-2-G
+-      6  COA_11462-4-G
+-      6  HJA_HOBO-053-B
+-      6  COA_9276-2-G
+-      6  HJA_GRID_08_08B_2021-B
+-      6  HJA_SM-PG-B
+-      6  COA_10643-4-G
+-      6  COA_8954-4-G
+-      6  COA_9982-2-G
+-      6  COA_22105-4-G
+-      6  COA_9789-1-G
+-      6  HJA_161191-B
+-      5  COA_21911-2-G
+-      5  COA_8700-2-G
+-      5  COA_21717-3-T
+-      5  COA_21811-1-G
+-      5  COA_21805-1-G
+-      5  COA_22103-3-T
+-      5  HJA_HOBO-304-B
+-      5  HJA_HOBO-351-B
+-      4  COA_19971-3-T
+-      4  COA_11176-1-G
+-      4  COA_10606-2-G
+-      4  COA_22394-1-G
+-      4  COA_22948-2-G
+-      4  COA_10739-4-G
+-      4  COA_8397-3-G
+-      4  COA_8954-1-G
+-      4  COA_10555-4-G
+-      3  COA_9422-1-T
+-      3  COA_10464-3-G
+-      3  COA_21811-4-T
+-      3  ESF_18612A-B
+-      3  COA_11177-2-T
+-      3  COA_22287-4-T
+-      3  ESF_19006F-B
+-      3  COA_10460-3-G
+-      3  HJA_301004-B
+-      2  COA_10024-4-G
+-      2  COA_10313-4-T
+-      2  COA_21805-4-T
+-      2  ESF_18809A-B
+-      1  COA_22571-4-G
+-      1  COA_9422-2-G
+-      1  COA_21717-3-G
+-      1  COA_22579-2-T
+-      1  COA_21896-2-T
+-      1  COA_23336-1-G
+-      1  COA_21604-4-G

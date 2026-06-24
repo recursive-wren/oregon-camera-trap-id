@@ -1,0 +1,3 @@
+name,short_name,country,image_base_url_relative,image_base_url_gcp,metadata_url_gcp,image_base_url_azure,metadata_url_azure
+Caltech Camera Traps,caltech,USA,caltech/,gs://base/caltech/,gs://base/caltech.json,https://az/lila/caltech/,https://az/lila/caltech.json
+Forest Service Oregon,oregon,USA,oregon/,gs://base/oregon/,gs://base/oregon.json.zip,https://az/lila/oregon/,https://az/lila/oregon.json.zip
